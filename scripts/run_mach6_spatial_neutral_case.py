@@ -893,7 +893,7 @@ def _write_manifest(path: Path, args, quality: SweepQuality, artifacts, dimensio
             "quality": args.quality,
             "base_n_frequencies": int(quality.n_frequencies),
             "n_frequencies": int(getattr(args, "n_frequency_values", quality.n_frequencies)),
-            "r_points": int(quality.r_points),
+            "r_points": int(getattr(args, "r_points_resolved", quality.r_points)),
             "workers": int(args.workers or quality.workers),
             "sigma_display_limit": float(args.sigma_display_limit),
         },
@@ -962,6 +962,12 @@ def parse_args(argv=None):
     )
     parser.add_argument("--r-min", type=float, default=None)
     parser.add_argument("--r-max", type=float, default=None)
+    parser.add_argument(
+        "--r-points",
+        type=int,
+        default=None,
+        help="Reynolds-grid count. Default is the quality preset (177 for production).",
+    )
     parser.add_argument("--f-min", type=float, default=None)
     parser.add_argument("--f-max", type=float, default=None)
     parser.add_argument("--x-min-mm", type=float, default=None)
@@ -1013,6 +1019,8 @@ def main(argv=None):
     output_dir = Path(args.output_dir) if args.output_dir else _default_output_dir(args)
     artifacts = _artifact_paths(output_dir)
     workers = int(args.workers or quality.workers)
+    r_points = int(args.r_points) if args.r_points is not None else int(quality.r_points)
+    args.r_points_resolved = r_points
     frequency_values = _merge_values(
         _linspace_values(args.f_min, args.f_max, quality.n_frequencies),
         args.selected_F_values,
@@ -1066,7 +1074,7 @@ def main(argv=None):
             "--r-max",
             str(args.r_max),
             "--r-points",
-            str(quality.r_points),
+            str(r_points),
             "--frequencies",
             frequencies,
             "--ma",
