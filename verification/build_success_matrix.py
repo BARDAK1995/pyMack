@@ -22,7 +22,8 @@ from _compare_lib import VERDICT_BADGE, VERDICT_ORDER, read_verdict  # noqa: E40
 # (folder, title, one-line characterization)
 MODES = [
     ("second_mode", "Second (Mack) mode",
-     "pyMack's design target — validated across independent sources, Mach 4.5–10, and a cone"),
+     "pyMack's design target — validated across independent sources, Mach 4.5–10. "
+     "The sharp-cone case is withdrawn and under revision"),
     ("first_mode", "First mode",
      "the Mack-figure first-mode cases (Figs 10.1/10.3/10.4); after the reference "
      "re-digitisation most now agree or are acceptable, with the residual disagreement "
@@ -161,7 +162,9 @@ def main() -> int:
     L.append("")
     L.append(f"**Overall ({total} cases):** {_tally_str(overall)}")
     L.append("")
-    L.append("**Headline:** every *second-mode* case agrees/acceptable. For the *first mode*, the "
+    L.append("**Headline:** every judged *second-mode* case agrees/acceptable. The sharp-cone case "
+             "(`cone_sivasubramanian_fasel_2015`) is withdrawn and under revision, and it is listed as "
+             "pending. For the *first mode*, the "
              "Özgen cases — once their references were re-digitized correctly and a discrete-mode "
              "(eigenfunction-decay + y_max-stationarity) extractor replaced the c_r-band classifier "
              "that had excluded the genuine first mode — now AGREE where the mode is cleanly "

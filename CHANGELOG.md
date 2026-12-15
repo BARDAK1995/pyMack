@@ -37,6 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Changed
 
+- The sharp-cone verification case (Sivasubramanian and Fasel, Mach 6, 210 kHz)
+  is withdrawn and listed as pending. The README and the success matrix no
+  longer claim agreement for it. The printed benchmark value F = 1.071e-5 is an
+  exponent typo in the source, and the earlier N integration did not start at
+  the lower neutral point. The notice is in the `verdict.json` of the case.
 - The source distribution is built from an explicit allowlist and holds only
   the package, the license and the metadata.
 - The README documents installation without a checkout and keeps the editable

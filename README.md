@@ -94,7 +94,7 @@ convergence checks) lives in
 **5–15 % acceptable**, otherwise **disagrees**.
 
 **The second (Mack) mode — pyMack's design target — is validated against multiple
-independent sources across Mach 4.5–10 and on a cone:**
+independent sources across Mach 4.5–10:**
 
 | Benchmark | Mode / quantity | Result |
 |---|---|---|
@@ -102,7 +102,15 @@ independent sources across Mach 4.5–10 and on a cone:**
 | Ma & Zhong (2003) | M=4.5 second-mode neutral branches | Branch I/II to ~3 % |
 | Balakumar & Malik (1992) | M=4.5 spatial eigenvalue + discrete/continuous branch structure | α_r exact; α_i ~10 % (literature spread) |
 | Egorov, Fedorov & Soudakov (2006) | M=6 DNS-vs-LST second mode | most-amplified frequency ~7 % |
-| Sivasubramanian & Fasel (2015) | **M=6 sharp cone** N-factor (Mangler path) | N ≈ 7.1 vs ~7–8 |
+| Sivasubramanian & Fasel (2015) | **M=6 sharp cone** N-factor (Mangler path) | withdrawn, under revision (see the note below) |
+
+> **Cone case under revision.** The earlier result for the sharp cone ("N ≈ 7.1 vs ~7–8")
+> is withdrawn. The benchmark frequency parameter printed in the source, F = 1.071e-5,
+> is an exponent typo for about 1.071e-4, and the earlier N integration did not start at
+> the lower neutral point. A corrected run puts the peak at 210 kHz with N = 8.23 against
+> the reference 9.55. This is 13.8 % low and outside the 10 % tolerance that was fixed
+> before the run. The corrected records are not yet in this repository, so the matrix
+> lists the case as pending. The sharp-cone code path itself is unchanged.
 
 > **Honest limitation.** pyMack's **first mode** at low-to-moderate Mach is
 > systematically **under-amplified** — confirmed across Özgen (M2–6) and Mack
