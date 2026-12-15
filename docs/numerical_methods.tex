@@ -528,13 +528,20 @@ successive stations to obtain $\sigma_L=-\Imag(\alpha_L)$, the spatial growth ra
 \eqref{eq:sgrowth} expressed in the $L^*$ scaling, and integrated from the lower neutral point
 $R_0$ where $\sigma_L$ first becomes positive:
 \begin{equation}\label{eq:N}
-  N(R)=\int_{R_0}^R\max(\sigma_L,0)\,\mathrm dR'\quad\text{(trapezoidal)},\qquad
-  \frac{A(R)}{A(R_0)}=e^{N(R)} .
+  \begin{aligned}
+    N_{\mathrm{plate}}(R)
+      &=\int_{R_0}^R 2\max\!\left(\sigma_L(R'),0\right)\,\mathrm dR',\\
+    N_{\mathrm{cone}}(R_{\mathrm{eq}})
+      &=\int_{R_{\mathrm{eq},0}}^{R_{\mathrm{eq}}}
+        6\max\!\left(\sigma_L(R'_{\mathrm{eq}}),0\right)\,\mathrm dR'_{\mathrm{eq}},
+    \qquad \frac{A}{A_0}=e^N .
+  \end{aligned}
 \end{equation}
 The amplitude grows by $e^N$, and transition is empirically expected near $N\approx9$--$11$,
 following the $e^N$ method of Smith \& Gamberoni and van Ingen \cite{smith1956,vaningen1956}
-(\texttt{analysis.py}). For a cone, surface arc length is mapped to an equivalent $R$ before
-integration. The transition $N$ is a correlation, not a first-principles criterion: it depends on the
+(\texttt{analysis.py}). The factors 2 and 6 follow from $\mathrm dx=2L^*\,\mathrm dR$ for
+$R=\sqrt{\mathrm{Re}_x}$ and $\mathrm ds=6L^*\,\mathrm dR_{\mathrm{eq}}$ under the cone's
+Mangler map, respectively. The transition $N$ is a correlation, not a first-principles criterion: it depends on the
 disturbance environment (flight ${\sim}9$--$11$; noisy conventional tunnels transition at
 $N\sim4$--$6$), presumes a single dominant linear mode, and absorbs the unknown initial amplitude
 set by receptivity.
@@ -542,7 +549,8 @@ set by receptivity.
 \begin{figure}[H]\centering
   \includegraphics[width=0.85\linewidth]{fig_nfactor.pdf}
   \caption{The $N$-factor integration, Eq.~\eqref{eq:N}: the shaded area is $\max(\sigma_L,0)$, the
-  local spatial growth carried from station to station; the black curve is the running integral
+  local spatial growth carried from station to station, with the running integral applying the
+  path-measure factor of Eq.~\eqref{eq:N} (2 for the plate, 6 for the cone); the black curve is the running integral
   $N(R)$. The growth-rate curve is schematic (a rescaled synthetic $\sigma_L(R)$), drawn to reach the
   empirical transition band $N\approx9$--$11$ so the asymptote can be read against that
   criterion.}\label{fig:nfactor}
@@ -566,7 +574,7 @@ Neutral curve
   & $\{c_i=0\}$ over an $(R,\alpha)$ sweep (Figure~\ref{fig:neutral})
   & grid sweep $\to$ marching squares; continuation & n/a \\
 Transition
-  & $N=\int\max(\sigma_L,0)\,\mathrm dR$ (Eq.~\ref{eq:N}, Figure~\ref{fig:nfactor})
+  & $N=\int 2\max(\sigma_L,0)\,\mathrm dR$ (plate; cone: factor 6 over $R_{\mathrm{eq}}$; Eq.~\ref{eq:N}, Figure~\ref{fig:nfactor})
   & fixed-$F$ spatial march $+$ integration & n/a \\
 \bottomrule
 \end{tabular}

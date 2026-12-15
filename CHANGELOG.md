@@ -24,8 +24,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   metadata, and committed benchmark evidence for every performance number in
   the manuscript.
 
+#### Fixed
+
+- The sign of the algebraic `k^2` viscous term in the wave-normal momentum row
+  of the three-dimensional temporal assembler is corrected. The certified
+  two-dimensional anchors are unchanged to roundoff and every judged verdict
+  is stable. The record is
+  `verification/amendments/2026-07-21-spanwise-momentum-sign-correction.md`,
+  and `validation/test_solver_sign_terms.py` guards the term.
+- `docs/numerical_methods.tex` now states the path-measure factors of the
+  N-factor integral, which are 2 for the plate and 6 for the cone.
+
 #### Changed
 
+- The source distribution is built from an explicit allowlist and holds only
+  the package, the license and the metadata.
+- The README documents installation without a checkout and keeps the editable
+  install as the development path.
 - The public package scope is CPU-only and matches the JOSS service
   contribution: NumPy/SciPy solvers, CPU batch sweeps, validation evidence,
   user documentation, and the paper.

@@ -116,14 +116,28 @@ independent sources across Mach 4.5–10 and on a cone:**
 ## Install
 
 ```bash
-git clone https://github.com/BARDAK1995/pymack
-cd pymack
-pip install -e .
+pip install git+https://github.com/BARDAK1995/pymack
+python -c "import pymack; print(pymack.__version__, pymack.__file__)"
 ```
 
-Requires Python ≥ 3.9 (NumPy, SciPy, Matplotlib). Working from a plain
-checkout without installing also works — the test suite and the examples
-bootstrap the import path themselves.
+The first command installs the package and its dependencies (NumPy, SciPy,
+Matplotlib) into the active environment. It requires Python ≥ 3.9 and Git. The
+second command prints the version and the path of the imported package, and
+the path lies in `site-packages`. The Quickstart below runs from any directory
+after this installation.
+
+### Development install
+
+```bash
+git clone https://github.com/BARDAK1995/pymack
+cd pymack
+pip install -e ".[dev]"
+```
+
+The validation suite, the verification record and the examples need this
+source checkout, because the installed package holds only `pymack/`. Working
+from a plain checkout without installing also works — the test suite and the
+examples bootstrap the import path themselves.
 
 ## Quickstart
 

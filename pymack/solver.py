@@ -763,7 +763,7 @@ def assemble_temporal_compressible_3d_evp(
     A[blk(3, 2)] = (
         ia * Ub
         - visc @ (mub @ D2 + dmub @ D1)
-        - k2 * visc @ mub
+        + k2 * visc @ mub
     )
     A[blk(3, 3)] = visc @ (
         beta_over_k * dmu_dT @ d2Ub

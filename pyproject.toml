@@ -39,6 +39,12 @@ Issues = "https://github.com/BARDAK1995/pymack/issues"
 [tool.hatch.build.targets.wheel]
 packages = ["pymack"]
 
+# The source distribution holds the package, the license and the metadata.
+# The validation suite, the verification record and the paper stay in the
+# repository.
+[tool.hatch.build.targets.sdist]
+only-include = ["pymack", "LICENSE", "README.md", "pyproject.toml"]
+
 [tool.hatch.version]
 path = "pymack/__init__.py"
 
